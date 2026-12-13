@@ -15,10 +15,28 @@
 (function() {
 	'use strict';
 
-    const m = location.pathname.match(/\/app\/(\d+)/);
-    if (!m) return;
-    const APP_ID = m[1];
-    const PROTON_URL = `https://www.protondb.com/api/v1/reports/summaries/${APP_ID}.json`;
+	const m = location.pathname.match(/\/app\/(\d+)/);
+	if (!m) return;
+	const APP_ID = m[1];
+	const PROTON_URL = `https://www.protondb.com/api/v1/reports/summaries/${APP_ID}.json`;
+	const TIER_BG = {
+		platinum: 'rgb(180, 199, 220)',
+ gold:     'rgb(207, 181, 59)',
+ silver:   'white',
+ borked:   'red',
+	};
+
+	function render(data) {
+		const box = document.createElement('div');
+		box.textContent = `${data.tier.toUpperCase()}`;
+		box.style.cssText = 'font-size: 16px';
+		box.style.padding = '8px 8px';
+		box.style.textAlign = 'center';
+		box.style.color = 'black';
+		box.style.background = TIER_BG[data.tier] || 'none';
+		const anchor = document.querySelector('#glanceMidCtn');
+		anchor ? anchor.appendChild(box) : document.body.appendChild(box);
+	}
 
 	function gmJSON(url) {
 		return new Promise((resolve, reject) => {
@@ -28,21 +46,18 @@
 				onload: r => {
 					if (r.status < 200 || r.status >= 300) return reject(new Error(`HTTP ${r.status}`));
 					try { resolve(JSON.parse(r.responseText)); }
-				        catch { reject(new Error('JSON parsing failed')); }
+					catch { reject(new Error('JSON parsing failed')); }
 				},
 				onerror: () => reject(new Error('Network error')),
-				ontimeout: () => reject(new Error('Timeout')),
-	      });
+							  ontimeout: () => reject(new Error('Timeout')),
+			});
 		});
 	}
 
 	async function main() {
 		try {
 			const data = await gmJSON(PROTON_URL);
-			console.log('JSON', JSON.stringify(data));
-			const total = data?.total;
-			const tier = data?.tier;
-			return
+			render(data);
 		} catch (e) {
 			console.log('JSON failed', e.message);
 		}
