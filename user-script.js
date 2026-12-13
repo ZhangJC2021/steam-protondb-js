@@ -25,15 +25,36 @@
  silver:   'white',
  borked:   'red',
 	};
+	const TIER_CN = {
+		platinum: '白金',
+		gold:     '金',
+		silver:   '银',
+		borked:   '不可玩'
+	};
+	const TIER_TIP = {
+		platinum: '开箱即用，完美运行',
+		gold:     '经过调整后完美运行',
+		silver:   '虽然有小问题，但总体上可玩',
+		borked:   '无法运行，或关键部分不可玩'
+	};
 
 	function render(data) {
 		const box = document.createElement('div');
-		box.textContent = `${data.tier.toUpperCase()}`;
-		box.style.cssText = 'font-size: 16px';
+		box.style.fontSize = '24px';
 		box.style.padding = '8px 8px';
 		box.style.textAlign = 'center';
 		box.style.color = 'black';
 		box.style.background = TIER_BG[data.tier] || 'none';
+		box.title = TIER_TIP[data.tier] || `none`;
+
+		const link = document.createElement('a');
+		link.href = `https://www.protondb.com/app/${APP_ID}`;
+		link.target = '_blank';
+		link.textContent = `${TIER_CN[data.tier] || 'none'}`;
+		link.style.color = 'black';
+		link.style.textDecoration = 'none';
+		box.appendChild(link);
+
 		const anchor = document.querySelector('#glanceMidCtn');
 		anchor ? anchor.appendChild(box) : document.body.appendChild(box);
 	}
