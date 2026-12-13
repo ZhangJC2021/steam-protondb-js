@@ -11,5 +11,20 @@
 
 (function() {
 	'use strict';
+
+	function gmText(url) {
+		return new Promise((resolve, reject) =>{
+			GM_xmlhttpRequest({
+				method: 'GET', url, timeout: 12000,
+				headers: { 'Accept': 'text/html'},
+				onload: r => (r.status >= 200 && r.status < 300)
+					? resolve(r.responseText)
+					: reject(new Error(`HTTP ${r.status}`)),
+				onerror: () => reject(new Error('Network Error')),
+				ontimeout: () => reject(new Error('Timeout')),
+			});
+		});
+	}
 	
+
 })();
