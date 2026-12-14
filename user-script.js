@@ -21,24 +21,27 @@
 	const PROTON_URL = `https://www.protondb.com/api/v1/reports/summaries/${APP_ID}.json`;
 	const STEAM_URL = `https://store.steampowered.com/api/appdetails?appids=${APP_ID}`;
 	const TIER_BG = {
-		native: 'green',
+		native:   'green',
 		platinum: 'rgb(180, 199, 220)',
  gold:     'rgb(207, 181, 59)',
  silver:   'white',
+ bronze:   'rgb(205, 127, 50)',
  borked:   'red',
 	};
 	const TIER_CN = {
-		native: '原生',
+		native:   '原生',
 		platinum: '白金',
 		gold:     '金',
 		silver:   '银',
+		bronze:   '铜',
 		borked:   '不可玩'
 	};
 	const TIER_TIP = {
-		native: '原生linux游戏',
+		native:   '原生linux游戏',
 		platinum: '开箱即用，完美运行',
 		gold:     '经过调整后完美运行',
 		silver:   '虽然有小问题，但总体上可玩',
+		bronze:   '可以运行，但经常死机或存在影响游戏舒适的问题',
 		borked:   '无法运行，或关键部分不可玩'
 	};
 	const TIER_RANK = { borked: 0, silver: 1, gold: 2, platinum: 3};
